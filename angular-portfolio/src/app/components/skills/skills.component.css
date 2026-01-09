@@ -12,19 +12,22 @@
 }
 
 .skills-section h2 {
-  font-family: 'Orbitron', sans-serif;
+  font-family: 'Inter', -apple-system, sans-serif;
   font-size: 2.5rem;
   text-align: center;
   margin-bottom: 1rem;
-  color: var(--primary-color);
-  text-shadow: var(--neon-glow-cyan);
+  background: var(--accent-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-weight: 700;
 }
 
 .section-subtitle {
   text-align: center;
   font-size: 1.1rem;
   margin-bottom: 3rem;
-  opacity: 0.8;
+  color: var(--text-color);
 }
 
 .skills-container {
@@ -33,22 +36,26 @@
   gap: 2rem;
 }
 
-/* Skill Categories Section */
+/* Skill Categories Section - Glass Panel */
 .skill-categories {
-  background: rgba(10, 10, 35, 0.4);
-  border-radius: 15px;
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(24px) saturate(150%);
+  -webkit-backdrop-filter: blur(24px) saturate(150%);
+  border-radius: 24px;
   padding: 2.5rem;
-  border: 2px solid rgba(0, 255, 255, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
 }
 
 .skill-categories h3 {
-  font-family: 'Orbitron', sans-serif;
+  font-family: 'Inter', -apple-system, sans-serif;
   font-size: 1.3rem;
   color: var(--text-color);
   margin-bottom: 1.5rem;
   text-align: center;
   text-transform: uppercase;
   letter-spacing: 2px;
+  font-weight: 600;
 }
 
 .category-tabs {
@@ -59,53 +66,57 @@
 }
 
 .category-btn {
-  background: rgba(20, 20, 50, 0.6);
-  border: 2px solid rgba(0, 255, 255, 0.3);
+  background: rgba(255, 255, 255, 0.3);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.4);
   color: var(--text-color);
   padding: 0.8rem 2rem;
   border-radius: 50px;
   cursor: pointer;
-  transition: all 0.3s ease;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   font-weight: 500;
   font-size: 0.95rem;
   letter-spacing: 1px;
 }
 
 .category-btn:hover {
-  border-color: var(--primary-color);
-  background: rgba(0, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.5);
   transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
 }
 
 .category-btn.active {
-  background: var(--primary-color);
-  color: var(--background-color);
-  border-color: var(--primary-color);
-  box-shadow: 0 0 20px rgba(0, 255, 255, 0.6),
-              0 0 40px rgba(0, 255, 255, 0.4),
-              0 0 60px rgba(0, 255, 255, 0.2);
-  font-weight: 700;
+  background: var(--accent-gradient);
+  color: white;
+  border-color: transparent;
+  box-shadow: 0 8px 24px rgba(139, 92, 246, 0.35);
+  font-weight: 600;
 }
 
-/* Proficiency Levels Section */
+/* Proficiency Levels Section - Glass Panel */
 .proficiency-levels {
-  background: rgba(10, 10, 35, 0.4);
-  border-radius: 15px;
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(24px) saturate(150%);
+  -webkit-backdrop-filter: blur(24px) saturate(150%);
+  border-radius: 24px;
   padding: 2.5rem;
-  border: 2px solid rgba(0, 255, 255, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
 }
 
 .proficiency-levels h3 {
-  font-family: 'Orbitron', sans-serif;
+  font-family: 'Inter', -apple-system, sans-serif;
   font-size: 1.8rem;
-  color: var(--primary-color);
+  background: var(--accent-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
   margin-bottom: 2rem;
   text-align: center;
   text-transform: uppercase;
   letter-spacing: 3px;
-  text-shadow: 0 0 10px rgba(0, 255, 255, 0.8),
-               0 0 20px rgba(0, 255, 255, 0.6),
-               0 0 30px rgba(0, 255, 255, 0.4);
+  font-weight: 700;
 }
 
 .skill-items-container {
@@ -146,10 +157,9 @@
 .skill-accent {
   width: 4px;
   height: 40px;
-  background: linear-gradient(180deg, var(--primary-color), rgba(0, 255, 255, 0.5));
+  background: var(--accent-gradient);
   border-radius: 2px;
   flex-shrink: 0;
-  box-shadow: 0 0 10px var(--primary-color);
 }
 
 .skill-content {
@@ -172,18 +182,22 @@
 
 .skill-percentage {
   font-weight: 700;
-  color: var(--primary-color);
+  background: var(--accent-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
   font-size: 1.15rem;
-  text-shadow: 0 0 8px rgba(0, 255, 255, 0.6);
 }
 
 .skill-level-label {
   font-weight: 700;
-  color: var(--primary-color);
+  background: var(--accent-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
   font-size: 0.95rem;
   text-transform: uppercase;
   letter-spacing: 1px;
-  text-shadow: 0 0 8px rgba(0, 255, 255, 0.6);
 }
 
 /* Proficiency Legend */
@@ -193,9 +207,11 @@
   gap: 2rem;
   margin-bottom: 2rem;
   padding: 1rem;
-  background: rgba(0, 255, 255, 0.05);
-  border-radius: 10px;
-  border: 1px solid rgba(0, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
   flex-wrap: wrap;
 }
 
@@ -205,27 +221,25 @@
   gap: 0.5rem;
   font-size: 0.9rem;
   color: var(--text-color);
-  opacity: 0.9;
 }
 
 .legend-dot {
   width: 12px;
   height: 12px;
-  border-radius: 3px;
+  border-radius: 6px;
   display: inline-block;
-  box-shadow: 0 0 10px currentColor;
 }
 
 .legend-dot.beginner {
-  background: linear-gradient(135deg, #ff00ff, #bf00ff);
+  background: linear-gradient(135deg, #ff6b9d, #ff8fab);
 }
 
 .legend-dot.intermediate {
-  background: linear-gradient(135deg, #00c0ff, #00ffff);
+  background: linear-gradient(135deg, #8b5cf6, #a78bfa);
 }
 
 .legend-dot.expert {
-  background: linear-gradient(135deg, #8000ff, #4080ff);
+  background: linear-gradient(135deg, #3b82f6, #60a5fa);
 }
 
 /* Segmented Bars */
@@ -238,38 +252,34 @@
 .skill-segment {
   flex: 1;
   height: 20px;
-  background: rgba(20, 20, 40, 0.8);
-  border-radius: 4px;
-  border: 1px solid rgba(0, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
   transition: all 0.5s ease;
   position: relative;
   overflow: hidden;
 }
 
 .skill-segment.filled {
-  border-color: var(--primary-color);
-  box-shadow: 0 0 15px rgba(0, 255, 255, 0.5),
-              inset 0 0 10px rgba(255, 255, 255, 0.3);
+  border-color: rgba(255, 255, 255, 0.5);
 }
 
 /* Static colors based on proficiency level */
-/* Static colors based on proficiency level */
 .skill-segment.filled.segment-pink {
-  background: linear-gradient(135deg, #ff00ff, #ff66ff);
-  box-shadow: 0 0 15px rgba(255, 0, 255, 0.6),
-              inset 0 0 10px rgba(255, 255, 255, 0.3);
+  background: linear-gradient(135deg, #ff6b9d, #ff8fab);
+  box-shadow: 0 4px 16px rgba(255, 107, 157, 0.3);
 }
 
 .skill-segment.filled.segment-light-blue {
-  background: linear-gradient(135deg, #00d9ff, #66e0ff);
-  box-shadow: 0 0 15px rgba(0, 217, 255, 0.6),
-              inset 0 0 10px rgba(255, 255, 255, 0.3);
+  background: linear-gradient(135deg, #8b5cf6, #a78bfa);
+  box-shadow: 0 4px 16px rgba(139, 92, 246, 0.3);
 }
 
 .skill-segment.filled.segment-blue {
-  background: linear-gradient(135deg, #0044ff, #3366ff);
-  box-shadow: 0 0 15px rgba(0, 68, 255, 0.6),
-              inset 0 0 10px rgba(255, 255, 255, 0.3);
+  background: linear-gradient(135deg, #3b82f6, #60a5fa);
+  box-shadow: 0 4px 16px rgba(59, 130, 246, 0.3);
 }
 
 .skill-segment.filled::after {
@@ -281,23 +291,25 @@
   height: 50%;
   background: linear-gradient(
     180deg,
-    rgba(255, 255, 255, 0.3) 0%,
+    rgba(255, 255, 255, 0.4) 0%,
     transparent 100%
   );
-  border-radius: 4px 4px 0 0;
+  border-radius: 10px 10px 0 0;
 }
 
 .skill-bar {
   width: 100%;
   height: 12px;
-  background: rgba(20, 20, 40, 0.8);
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   border-radius: 6px;
   overflow: hidden;
   position: relative;
-  box-shadow: 0 0 10px rgba(0, 255, 255, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.3);
 }
 
-@keyframes gradientShift {
+@keyframes gradientShiftBar {
   0% {
     background-position: 0% 50%;
   }
@@ -308,22 +320,11 @@
 
 .skill-progress {
   height: 100%;
-  background: linear-gradient(
-    90deg,
-    #ff00ff 0%,
-    #bf00ff 16.67%,
-    #8000ff 33.33%,
-    #4080ff 50%,
-    #00c0ff 66.67%,
-    #00ffff 83.33%,
-    #ff00ff 100%
-  );
+  background: var(--accent-gradient);
   background-size: 200% 100%;
-  animation: gradientShift 4s linear infinite;
+  animation: gradientShiftBar 4s linear infinite;
   border-radius: 6px;
   transition: width 1s ease-out;
-  box-shadow: 0 0 15px rgba(0, 255, 255, 0.5),
-              inset 0 0 10px rgba(255, 255, 255, 0.3);
   position: relative;
 }
 
@@ -355,6 +356,7 @@
   .skill-categories,
   .proficiency-levels {
     padding: 1.5rem;
+    border-radius: 20px;
   }
   
   .proficiency-levels h3 {

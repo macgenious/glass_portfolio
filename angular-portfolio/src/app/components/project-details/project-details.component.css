@@ -1,8 +1,8 @@
 :host {
   display: block;
   min-height: 100vh;
-  background: linear-gradient(135deg, #0a0e27 0%, #1a1a2e 100%);
-  color: #e0e0e0;
+  background: transparent;
+  color: var(--text-color);
 }
 
 .project-details-container {
@@ -31,32 +31,22 @@
 
 .category-badge {
   display: inline-block;
-  padding: 8px 20px;
-  background: linear-gradient(135deg, #00d4ff 0%, #0099ff 100%);
-  color: #0a0e27;
+  padding: 10px 24px;
+  background: var(--accent-gradient);
+  color: white;
   border-radius: 20px;
-  font-weight: 700;
+  font-weight: 600;
   font-size: 0.9rem;
   text-transform: uppercase;
   letter-spacing: 1px;
   margin-bottom: 20px;
-  box-shadow: 0 0 20px rgba(0, 212, 255, 0.5);
-  animation: glow 2s ease-in-out infinite;
-}
-
-@keyframes glow {
-  0%, 100% {
-    box-shadow: 0 0 20px rgba(0, 212, 255, 0.5);
-  }
-  50% {
-    box-shadow: 0 0 30px rgba(0, 212, 255, 0.8);
-  }
+  box-shadow: 0 8px 24px rgba(139, 92, 246, 0.35);
 }
 
 .project-title {
   font-size: 3rem;
   font-weight: 800;
-  background: linear-gradient(135deg, #00d4ff 0%, #ffffff 50%, #ff006e 100%);
+  background: var(--accent-gradient);
   background-clip: text;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -67,33 +57,25 @@
 /* Project Banner */
 .project-banner {
   margin-bottom: 60px;
-  border-radius: 20px;
+  border-radius: 24px;
   overflow: hidden;
-  box-shadow: 0 10px 50px rgba(0, 212, 255, 0.3);
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.15);
   position: relative;
+  border: 1px solid rgba(255, 255, 255, 0.3);
 }
 
 .project-banner::before {
   content: '';
   position: absolute;
   inset: 0;
-  border-radius: 20px;
+  border-radius: 24px;
   padding: 2px;
-  background: linear-gradient(135deg, #00d4ff, #ff006e, #00d4ff);
+  background: var(--accent-gradient);
   -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
   -webkit-mask-composite: xor;
   mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
   mask-composite: exclude;
-  animation: borderRotate 3s linear infinite;
-}
-
-@keyframes borderRotate {
-  0% {
-    filter: hue-rotate(0deg);
-  }
-  100% {
-    filter: hue-rotate(360deg);
-  }
+  opacity: 0.7;
 }
 
 .project-banner img {
@@ -110,16 +92,22 @@
 }
 
 .project-description {
-  background: rgba(255, 255, 255, 0.05);
-  backdrop-filter: blur(10px);
-  border: 1px solid rgba(0, 212, 255, 0.3);
-  border-radius: 15px;
+  /* Liquid Glass Panel */
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(24px) saturate(150%);
+  -webkit-backdrop-filter: blur(24px) saturate(150%);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 24px;
   padding: 40px;
   margin-bottom: 30px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
 }
 
 .project-description h2 {
-  color: #00d4ff;
+  background: var(--accent-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
   font-size: 2rem;
   margin-top: 0;
   margin-bottom: 20px;
@@ -129,7 +117,7 @@
 .project-description p {
   font-size: 1.1rem;
   line-height: 1.8;
-  color: #e0e0e0;
+  color: var(--text-color);
   margin: 0;
 }
 
@@ -141,56 +129,62 @@
 }
 
 .meta-item {
-  background: rgba(255, 255, 255, 0.05);
-  backdrop-filter: blur(10px);
-  border: 1px solid rgba(0, 212, 255, 0.2);
-  border-radius: 10px;
+  /* Liquid Glass Card */
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(20px) saturate(150%);
+  -webkit-backdrop-filter: blur(20px) saturate(150%);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 20px;
   padding: 25px;
   display: flex;
   flex-direction: column;
   gap: 10px;
-  transition: all 0.3s ease;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
 }
 
 .meta-item:hover {
-  border-color: #00d4ff;
-  box-shadow: 0 0 20px rgba(0, 212, 255, 0.3);
+  background: rgba(255, 255, 255, 0.35);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.12);
   transform: translateY(-5px);
-  background: rgba(0, 212, 255, 0.1);
 }
 
 .meta-label {
   font-size: 0.85rem;
   text-transform: uppercase;
   letter-spacing: 1px;
-  color: #888;
+  color: var(--text-muted);
   font-weight: 600;
 }
 
 .meta-value {
   font-size: 1.3rem;
-  color: #00d4ff;
+  background: var(--accent-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
   font-weight: 700;
 }
 
 /* GitHub Button */
 .github-button {
   cursor: pointer;
-  background: rgba(255, 255, 255, 0.05);
-  backdrop-filter: blur(10px);
-  border: 1px solid rgba(0, 212, 255, 0.2);
-  border-radius: 10px;
+  /* Liquid Glass Panel */
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(20px) saturate(150%);
+  -webkit-backdrop-filter: blur(20px) saturate(150%);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 20px;
   padding: 50px;
-  /*I want to center the text in the box*/
   justify-content: center;
-  transition: all 0.3s ease;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
 }
 
 .github-button:hover {
-  border-color: #00d4ff;
-  box-shadow: 0 0 20px rgba(0, 212, 255, 0.3);
+  background: rgba(255, 255, 255, 0.35);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.12);
   transform: translateY(-5px);
-  background: rgba(0, 212, 255, 0.1);
 }
 
 .github-button .meta-value {
@@ -214,15 +208,15 @@
 .btn-view-more {
   display: inline-block;
   padding: 16px 48px;
-  background: linear-gradient(135deg, #00d4ff 0%, #0099ff 100%);
-  color: #0a0e27;
+  background: var(--accent-gradient);
+  color: white;
   text-decoration: none;
   border-radius: 30px;
   font-weight: 700;
   font-size: 1.1rem;
   text-transform: uppercase;
   letter-spacing: 1px;
-  box-shadow: 0 10px 30px rgba(0, 212, 255, 0.4);
+  box-shadow: 0 12px 32px rgba(139, 92, 246, 0.35);
   transition: all 0.3s ease;
   position: relative;
   overflow: hidden;
@@ -245,7 +239,7 @@
 
 .btn-view-more:hover {
   transform: translateY(-3px);
-  box-shadow: 0 15px 40px rgba(0, 212, 255, 0.6);
+  box-shadow: 0 16px 40px rgba(139, 92, 246, 0.45);
 }
 
 /* Not Found */
@@ -261,30 +255,34 @@
 
 .not-found h1 {
   font-size: 3rem;
-  color: #ff006e;
+  background: var(--accent-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
   margin-bottom: 20px;
 }
 
 .not-found p {
   font-size: 1.2rem;
-  color: #888;
+  color: var(--text-muted);
   margin-bottom: 40px;
 }
 
 .btn-back {
   display: inline-block;
   padding: 14px 40px;
-  background: linear-gradient(135deg, #ff006e 0%, #ff4d91 100%);
+  background: var(--accent-gradient);
   color: white;
   text-decoration: none;
   border-radius: 25px;
   font-weight: 700;
   transition: all 0.3s ease;
+  box-shadow: 0 8px 24px rgba(139, 92, 246, 0.35);
 }
 
 .btn-back:hover {
   transform: translateY(-3px);
-  box-shadow: 0 10px 30px rgba(255, 0, 110, 0.5);
+  box-shadow: 0 12px 32px rgba(139, 92, 246, 0.45);
 }
 
 /* Responsive */
@@ -297,12 +295,17 @@
     font-size: 2rem;
   }
 
+  .project-banner {
+    border-radius: 20px;
+  }
+
   .project-banner img {
     min-height: 250px;
   }
 
   .project-description {
     padding: 25px;
+    border-radius: 20px;
   }
 
   .project-description h2 {
@@ -311,6 +314,7 @@
 
   .meta-item {
     padding: 20px;
+    border-radius: 16px;
   }
 
   .btn-view-more {

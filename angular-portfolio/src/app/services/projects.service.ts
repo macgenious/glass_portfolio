@@ -12,7 +12,7 @@ export class ProjectsService {
       id: '1',
       title: 'Pokedex Python API',
       category: 'Python',
-      imageUrl: 'assets/imgs/projects/python.png',
+      imageUrl: 'assets/imgs/projects/python.webp',
       description: 'A RESTful API built with Python that provides comprehensive Pokemon data and statistics. Features include search functionality, detailed Pokemon information, and type-based filtering. Uses modern Python frameworks for efficient data handling and API endpoints.',
       projectPath: 'pokedex',
       githubUrl: 'https://github.com/macgenious/pokedex-python-api'
@@ -21,7 +21,7 @@ export class ProjectsService {
       id: '2',
       title: 'Java Game',
       category: 'Java',
-      imageUrl: 'assets/imgs/projects/java.png',
+      imageUrl: 'assets/imgs/projects/java.webp',
       description: 'An interactive game developed in Java featuring object-oriented design patterns and game mechanics. Implements collision detection, score tracking, and multiple game levels. Built using Java Swing for graphics rendering and event handling.',
       projectPath: 'java',
       githubUrl: 'https://github.com/macgenious/java-game'
@@ -30,7 +30,7 @@ export class ProjectsService {
       id: '3',
       title: 'Personality Book Test',
       category: 'JavaScript',
-      imageUrl: 'assets/imgs/projects/javascript.png',
+      imageUrl: 'assets/imgs/projects/javascript.webp',
       description: 'An interactive personality quiz that recommends books based on user preferences and personality traits. Features dynamic question flows and personalized recommendations using vanilla JavaScript.',
       githubUrl: 'https://github.com/macgenious/test-libro-llar-jove'
     },
@@ -38,7 +38,7 @@ export class ProjectsService {
       id: '4',
       title: 'Arduino Car Project',
       category: 'Hardware',
-      imageUrl: 'assets/imgs/projects/arduino.png',
+      imageUrl: 'assets/imgs/projects/arduino.webp',
       description: 'A motorized car controlled by Arduino microcontroller featuring autonomous navigation and obstacle detection. Integrates motors, sensors, and custom circuitry for real-time movement control and environmental awareness.',
       projectPath: 'arduino',
       githubUrl: 'https://github.com/macgenious/arduino-car-project'

@@ -3,7 +3,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0 5% 15vh 5%; /* Added bottom padding to shift content up */
+  padding: 0 5% 15vh 5%;
   gap: 2rem;
   position: relative;
 }
@@ -11,42 +11,63 @@
 .hero-content {
   flex: 1;
   max-width: 600px;
+  
+  /* Glass Panel */
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(24px) saturate(150%);
+  -webkit-backdrop-filter: blur(24px) saturate(150%);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 32px;
+  padding: 3rem;
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.1);
 }
 
 .comment {
-  color: var(--primary-color);
-  font-family: 'Courier New', monospace;
+  background: var(--accent-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-family: 'SF Mono', 'Fira Code', monospace;
   font-size: 1.1rem;
   margin-bottom: 1rem;
-  opacity: 0.8;
+  font-weight: 500;
 }
 
 .hero-content h1 {
-  font-family: 'Orbitron', sans-serif;
+  font-family: 'Inter', -apple-system, sans-serif;
   font-size: 3.5rem;
   font-weight: 700;
   line-height: 1.1;
   margin-bottom: 1.5rem;
-  background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+  background: var(--accent-gradient);
+  background-size: 200% 200%;
+  animation: gradientShift 5s ease infinite;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
-  text-shadow: 0 0 30px rgba(0, 255, 255, 0.3);
+}
+
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
 }
 
 .tech-stack {
   font-size: 1.2rem;
-  color: var(--primary-color);
+  background: var(--accent-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
   margin-bottom: 1.5rem;
-  font-weight: 500;
-  text-shadow: var(--neon-glow-cyan);
+  font-weight: 600;
 }
 
 .description {
   font-size: 1.1rem;
-  line-height: 1.6;
+  line-height: 1.7;
   margin-bottom: 2.5rem;
-  opacity: 0.9;
+  color: var(--text-color);
 }
 
 .buttons {
@@ -55,48 +76,48 @@
 }
 
 .btn-primary {
-  background: linear-gradient(
-    135deg,
-    #00d9ff,
-    #00b8ff,
-    #0099ff,
-    #667aff,
-    #9966ff,
-    #cc52ff,
-    #ff3dff
-  );
-  background-size: 300% 300%;
-  animation: diagonalGradientFlow 8s ease infinite;
-  color: var(--background-color);
+  /* Liquid Glass Button */
+  background: var(--accent-gradient);
+  background-size: 200% 200%;
+  animation: gradientShift 4s ease infinite;
+  color: white;
   border: none;
   padding: 1rem 2rem;
   font-size: 1.1rem;
   font-weight: 600;
-  border-radius: 8px;
+  border-radius: 20px;
   cursor: pointer;
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   text-transform: uppercase;
   letter-spacing: 1px;
   position: relative;
   overflow: hidden;
-  box-shadow: 0 0 20px rgba(0, 255, 255, 0.4);
+  box-shadow: 0 8px 24px rgba(139, 92, 246, 0.35);
 }
 
-@keyframes diagonalGradientFlow {
-  0% {
-    background-position: 0% 50%;
-  }
-  50% {
-    background-position: 100% 50%;
-  }
-  100% {
-    background-position: 0% 50%;
-  }
+.btn-primary::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.3),
+    transparent
+  );
+  transition: left 0.5s ease;
+}
+
+.btn-primary:hover::before {
+  left: 100%;
 }
 
 .btn-primary:hover {
-  transform: translateY(-2px) scale(1.05);
-  box-shadow: 0 10px 40px rgba(0, 255, 255, 0.6);
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 12px 32px rgba(139, 92, 246, 0.45);
 }
 
 .btn-primary:active {
@@ -111,36 +132,38 @@
 }
 
 .code-icon {
-  font-size: 12rem; /* Reduced from 15rem */
+  font-size: 12rem;
   font-weight: 700;
-  color: var(--primary-color);
-  /* Smaller neon light radius (tighter text-shadow) */
-  text-shadow: 0 0 20px rgba(0, 255, 255, 0.8),
-               0 0 40px rgba(0, 255, 255, 0.6);
-  opacity: 0.5;
-  /* Very blurred and rounded border effect using drop-shadow */
-  filter: drop-shadow(0 0 15px rgba(0, 255, 255, 0.5))
-          drop-shadow(0 0 30px rgba(0, 255, 255, 0.3));
-  animation: pulseGlowBrighter 4s ease-in-out infinite;
+  
+  /* Gradient text effect */
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.9) 0%,
+    rgba(255, 255, 255, 0.6) 50%,
+    rgba(255, 255, 255, 0.9) 100%
+  );
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  
+  /* Glass glow effect */
+  filter: drop-shadow(0 0 30px rgba(255, 255, 255, 0.5))
+          drop-shadow(0 0 60px rgba(139, 92, 246, 0.3));
+  
+  animation: pulseGlow 4s ease-in-out infinite;
   user-select: none;
 }
 
-@keyframes pulseGlowBrighter {
+@keyframes pulseGlow {
   0%, 100% {
     transform: scale(1);
-    opacity: 0.5;
-    filter: drop-shadow(0 0 15px rgba(0, 255, 255, 0.5))
-            drop-shadow(0 0 30px rgba(0, 255, 255, 0.3));
-    text-shadow: 0 0 20px rgba(0, 255, 255, 0.8),
-                 0 0 40px rgba(0, 255, 255, 0.6);
+    filter: drop-shadow(0 0 30px rgba(255, 255, 255, 0.5))
+            drop-shadow(0 0 60px rgba(139, 92, 246, 0.3));
   }
   50% {
-    transform: scale(1.05); /* Slightly smaller growth */
-    opacity: 0.9; /* Brighter peak */
-    filter: drop-shadow(0 0 25px rgba(0, 255, 255, 0.9))
-            drop-shadow(0 0 50px rgba(0, 255, 255, 0.7));
-    text-shadow: 0 0 30px rgba(0, 255, 255, 1),
-                 0 0 60px rgba(0, 255, 255, 0.9);
+    transform: scale(1.03);
+    filter: drop-shadow(0 0 40px rgba(255, 255, 255, 0.7))
+            drop-shadow(0 0 80px rgba(139, 92, 246, 0.5));
   }
 }
 
@@ -152,12 +175,20 @@
     padding: 2rem 3%;
   }
   
+  .hero-content {
+    padding: 2rem;
+  }
+  
   .hero-content h1 {
     font-size: 3rem;
   }
   
   .code-icon {
     font-size: 10rem;
+  }
+  
+  .buttons {
+    justify-content: center;
   }
 }
 
@@ -185,6 +216,11 @@
 }
 
 @media (max-width: 480px) {
+  .hero-content {
+    padding: 1.5rem;
+    border-radius: 24px;
+  }
+  
   .hero-content h1 {
     font-size: 2rem;
   }
